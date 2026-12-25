@@ -234,5 +234,25 @@ README 行号/JSON/代码/Python/日志分支、`offset`/`limit`、水印开关�
     dsh-paraverse-archive version` 在 2026-12-25 返回 404（该名称当时可用）。
   - 已生成 `release/dsh-paraverse-archive-0.1.0.tgz` 与 `release/SHA256SUMS.txt`；
     最终 tarball 的 SHA-256 见 `release/SHA256SUMS.txt`。
-- 尚未做的发布动作：git 初始化/提交、打 tag、`npm publish`、上传市场或创建 GitHub
-  release。均需仓库归属/账号确认后由发布者执行，见 `docs/RELEASING.md`。
+- 随后实际完成的公开发布动作与结果见 §8。
+
+## 8. 公开发布结果（2026-12-25）
+
+- **GitHub**：公开仓库 <https://github.com/lzxawa/dsh-paraverse-archive> 创建于
+  15:31:01 UTC；初版提交 `0959e7a`（`feat: add Paraverse archive DSH plugin v0.1.0`）
+  已推送到 `main`；`dsh-plugin` 等 topics 已设置；`v0.1.0` release 已创建并上传
+  `dsh-paraverse-archive-0.1.0.tgz` 与 `SHA256SUMS.txt` 附件：
+  <https://github.com/lzxawa/dsh-paraverse-archive/releases/tag/v0.1.0>。
+- **npm**：`dsh-paraverse-archive@0.1.0` 已发布为 `latest`（registry time
+  2026-12-25T15:33:23Z），`repository` 指向上述 GitHub 仓库：
+  <https://www.npmjs.com/package/dsh-paraverse-archive>。首次 `npm publish`
+  后 registry 曾短暂只显示 `0.0.0-stage` 占位；立即重试得到 `409 Cannot publish
+  over previously staged version`。等待传播后 `0.1.0` 自动成为 `latest`，没有
+  手动审批步骤。之后用 `npm view` 与 npm 包页面确认。
+- **DSH 插件市场**：已 fork 并向上游目录提交 PR
+  <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/26603>，只新增
+  `data/plugins/lzxawa__dsh-paraverse-archive.yml`（category `fun`）。`PR check`
+  成功；`Submission gate` 唯一失败项是「repository is 0.0 days old (needs 1)」，
+  gate 说明该检查会自动重跑、约 24 小时清除，无需重提、push 或重开 PR。PR
+  当前 open，等待年龄门槛自动清除后由维护者合并；合并/构建完成后才会出现在
+  dsh-market 列表中。

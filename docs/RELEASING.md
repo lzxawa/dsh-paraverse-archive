@@ -1,7 +1,18 @@
-# Release checklist
+# Release record & checklist
 
-Release candidate: **`dsh-paraverse-archive@0.1.0`**, hosted repository path
-`D:\DSH-Plugin\dsh-paraverse-archive`.
+Published release: **`dsh-paraverse-archive@0.1.0`** (2026-12-25).
+
+- GitHub: <https://github.com/lzxawa/dsh-paraverse-archive> — public; initial
+  commit `0959e7a`; `v0.1.0` release with tarball and `SHA256SUMS.txt` assets.
+- npm: <https://www.npmjs.com/package/dsh-paraverse-archive> — `0.1.0` latest;
+  repository metadata points back to the GitHub repo.
+- DSH plugin market: catalog PR
+  <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/26603> (open).
+  `PR check` passed; the `Submission gate` currently only reports that the
+  freshly created repository is under the 1-day age bar and states that it
+  re-runs automatically in about 24h. No resubmission/push is needed.
+
+The checklist below is kept for the next version.
 
 ## Before tagging / publishing
 
@@ -32,10 +43,13 @@ npm pack --pack-destination release
 npm publish --access public        # only when ready to publish the above name
 ```
 
-`npm view dsh-paraverse-archive version` returned `E404` on 2026-12-25, so the
-unscoped name was available at that time. Do not publish until the owner of the
-account/registry explicitly confirms. A prebuilt tarball and `SHA256SUMS.txt`
-are written under `release/` during release preparation.
+On the first publish, npm briefly exposes a new-package placeholder
+`0.0.0-stage` before the real version becomes `latest`. Do not republish
+immediately: a retry during that window returns
+`409 Cannot publish over previously staged version`. Wait for propagation and
+verify with `npm view dsh-paraverse-archive version` (for 0.1.0 this settled in
+about a minute). A prebuilt tarball and `SHA256SUMS.txt` are written under
+`release/` during release preparation.
 
 ## After publishing / installing
 

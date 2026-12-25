@@ -2,7 +2,7 @@
 
 ## [0.1.0] — 2026-12-25
 
-Initial public-release candidate.
+Initial public release.
 
 ### Added
 
