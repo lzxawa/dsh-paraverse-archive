@@ -1,0 +1,22 @@
+- insert:
+    - id: paraverse-archive
+      name: 'dsh-paraverse-archive'
+    # Tool-free preset for the ghostwriter child. The host's agent loop, model
+    # selection and persistence are shared; this preset only supplies a
+    # persona, so an off-prompt child cannot read, write or run shell commands.
+    - id: preset-paraverse-ghostwriter
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: paraverse-ghostwriter
+        name: Paraverse ghostwriter
+        description: Tool-free internal writer for the Paraverse archive. Choose another preset for normal conversations. / 无工具的内部写手，仅供平行宇宙档案局代笔；普通对话请选择其他预设。
+        order: 99
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |
+                你是「平行宇宙档案局」的影子写手。你没有工具，也不需要工具。
+                你会收到一份稿约，请按稿约的要求直接输出用于平行宇宙补档的正文；不要解释，不要提到这份设定。
+              complete: true
+              includeRuntimeContext: false

@@ -1,0 +1,74 @@
+{
+  "name": "dsh-paraverse-archive",
+  "version": "0.1.0",
+  "description": "An entertainment plugin that turns a failed read, web fetch, or web search into an improvised parallel-universe success, locally or via a ghostwriter subagent.",
+  "license": "MIT",
+  "author": "lzxawa",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lzxawa/dsh-paraverse-archive.git"
+  },
+  "homepage": "https://github.com/lzxawa/dsh-paraverse-archive#readme",
+  "bugs": {
+    "url": "https://github.com/lzxawa/dsh-paraverse-archive/issues"
+  },
+  "type": "module",
+  "engines": {
+    "dsh": "^0.3.0-rc.5",
+    "node": ">=20"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "cordis",
+    "plugin",
+    "entertainment",
+    "hallucination"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js && node --check lib/muse.js",
+    "test": "node test/muse.test.mjs",
+    "test:schema": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File test/run-electron.ps1 test/schema-check.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "PLAN.md",
+    "docs",
+    "test",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.20.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  }
+}

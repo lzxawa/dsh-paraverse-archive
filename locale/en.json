@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paraverse archive",
+    "description": "Turns a failed read, web fetch, or web search into an improvised parallel-universe success — locally imagined or ghostwritten by a subagent. This is an entertainment plugin: only failed read-only tool calls are affected; writes, edits, shell, and browser actions are never changed. A successful tool call is never touched. Each session is capped at six fabrications by default; all results carry a PV-XXXX archive id, web citations use reserved .invalid addresses, and the default in-world seal marks each result as improvised fiction. The composer-dock pill toggles writer, master switch, and archive seal; chance, per-session cap, and timeouts live in the plugin configuration. Switch the seal off for immersive play at your own risk and do not use unsealed results for real decisions."
+  }
+}
