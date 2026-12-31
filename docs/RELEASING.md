@@ -5,11 +5,17 @@ DSH `^0.4.0-rc.2` compatibility update. The previous `0.1.0` (2026-12-25)
 supported DSH `^0.3.0-rc.5` and is kept on npm for older hosts.
 
 - GitHub: <https://github.com/lzxawa/dsh-paraverse-archive> — public; initial
-  commit `0959e7a`; `v0.1.0` (2026-12-25) and `v0.1.1` (2026-12-31) releases
-  each carry a tarball and `SHA256SUMS.txt` assets.
+  commit `0959e7a`; `v0.1.1` is commit `16eccc2`; `v0.1.0` (2026-12-25) and
+  `v0.1.1` (2026-12-31) releases each carry a tarball and `SHA256SUMS.txt`
+  assets.
 - npm: <https://www.npmjs.com/package/dsh-paraverse-archive> — `0.1.1` latest
   (DSH 0.4 update); `0.1.0` remains available for DSH 0.3 hosts. Repository
   metadata points back to the GitHub repo.
+  The 0.1.1 publish used a package-scoped granular token
+  `dsh-paraverse-archive-publish` (write for this package only, expires
+  2027-01-07). The user's default `.npmrc` token remains the separate
+  `dsh-conversation-editor` token; temporary credential files were removed
+  after publishing.
 - DSH plugin market: catalog PR
   <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/26603> was
   opened on 2026-12-25 and both checks passed on 2026-12-31 (the stale age

@@ -307,3 +307,13 @@ README 行号/JSON/代码/Python/日志分支、`offset`/`limit`、水印开关�
 - **最终状态**：切回 `mode:self`，确认 profile 配置为 `mode:self`、`watermark:true`、
   `enabled:true`；面板关闭，UI 显示「本地自编 · 已补档 2/6」。本轮未重新逐项测试
   0.4 上的超时/上限/水印开关（这些在 0.3.0-rc.5 上已验证，代码未变）。
+- **发布 0.1.1**：兼容提交 `16eccc2` 已推送到 GitHub `main`，创建 Release
+  <https://github.com/lzxawa/dsh-paraverse-archive/releases/tag/v0.1.1> 并上传
+  `dsh-paraverse-archive-0.1.1.tgz`（SHA-256
+  `1383a7731c89511c4ba24f56a9eb08c92d8e79b958f941e144377a393a2d94f1`）与
+  `SHA256SUMS.txt`。首次 `npm publish` 被 403 拒绝，因为当时默认 `.npmrc` 的
+  token 只对 `dsh-conversation-editor` 有写权限；随后在 npm 网页创建仅限
+  `dsh-paraverse-archive` 写权限的粒度令牌 `dsh-paraverse-archive-publish`
+  （2027-01-07 到期），用独立临时 npmrc 完成发布，不覆盖原 `.npmrc`；发布后已删除
+  临时凭据文件。registry time `2026-12-31T13:58:53Z`，`npm view` 确认
+  `latest=0.1.1`，`repository` / `homepage` 均指向 GitHub 仓库。
