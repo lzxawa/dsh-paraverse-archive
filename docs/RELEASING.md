@@ -7,12 +7,12 @@ Published release: **`dsh-paraverse-archive@0.1.0`** (2026-12-25).
 - npm: <https://www.npmjs.com/package/dsh-paraverse-archive> — `0.1.0` latest;
   repository metadata points back to the GitHub repo.
 - DSH plugin market: catalog PR
-  <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/26603> (open).
-  As of 2026-12-31, both `PR check` and `Submission gate` pass and the PR is
-  `mergeable_state=clean`. The old age verdict had not been auto-refreshed, so
-  an empty commit (`20da410`) was added to the PR branch to re-trigger the
-  checks after the repo's 1-day age window cleared. Awaiting maintainer merge
-  / site rebuild; the entry is not upstream yet.
+  <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/26603> was
+  opened on 2026-12-25 and both checks passed on 2026-12-31 (the stale age
+  verdict was refreshed by an empty commit `20da410`). Later on 2026-12-31 the
+  author decided a marketplace listing was not needed; the PR was closed
+  without merging. The entry is **not** in the catalog; GitHub and npm remain
+  published.
 
 The checklist below is kept for the next version.
 

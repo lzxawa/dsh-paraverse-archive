@@ -262,3 +262,6 @@ README 行号/JSON/代码/Python/日志分支、`offset`/`limit`、水印开关�
   passes: `dsh.bundle` declared, repo old enough, enough commits.”），PR 状态
   open、`mergeable_state=clean`。上游 `main` 中尚无该条目（404），因此
   dsh-market 列表此刻仍未出现；等待维护者/合并队列合并及站点重建。
+- **2026-12-31 撤销市场投稿**：用户认为没必要上插件市场，PR 已由作者关闭
+  （`closed_at=2026-12-31T12:45:53Z`，未合并），并留言说明 withdraw；上游目录
+  仍未收录。GitHub 仓库、Release 与 npm 包不受影响。
