@@ -1,6 +1,7 @@
 # 验证记录 · 平行宇宙档案局
 
-验证环境：2026-12-25，Windows，DSH `0.3.0-rc.5`，profile `desktop`。
+验证环境：初版 2026-12-25，Windows，DSH `0.3.0-rc.5`；`0.1.1` 适配复验
+2026-12-31，DSH `0.4.0-rc.2`（见 §9）；profile `desktop`。
 
 验证中使用的 `.scratch` 临时对象（截图、测试读取路径等）已在交付前清理；文中这些路径
 只标识当次测试对象，不是插件运行所需的文件。
@@ -265,3 +266,44 @@ README 行号/JSON/代码/Python/日志分支、`offset`/`limit`、水印开关�
 - **2026-12-31 撤销市场投稿**：用户认为没必要上插件市场，PR 已由作者关闭
   （`closed_at=2026-12-31T12:45:53Z`，未合并），并留言说明 withdraw；上游目录
   仍未收录。GitHub 仓库、Release 与 npm 包不受影响。
+
+## 9. DSH 0.4.0-rc.2 适配（0.1.1，2026-12-31）
+
+- **阻断现象**：DSH 升级到 `0.4.0-rc.2` 后，`plugin_manager list_bundles` 报告
+  `dsh-paraverse-archive@0.1.0`：`enabled:false`、`rows:[]`、
+  `error.code:"incompatible-version"`，要求为 `engines.dsh: ^0.3.0-rc.5`。
+  `cordis_inspect Runtime.getVersion` 与安装的 `@deepseek-ai/dsh/package.json` 都确认
+  运行版本为 `0.4.0-rc.2`。
+- **升级说明核对**：读取安装内的
+  `docs/upgrade-guide/README.md` 索引（覆盖 v0.4.0-rc.2、v0.4.0-alpha.3、
+  v0.4.0-alpha.2、v0.4.0-alpha.1）；没有条目指向本插件使用的 `tools/execute`、
+  `subagent.startActivation`、Config schema、configEditor、connection.fetch 或
+  `conversation.composer.dock`。另读了候选条目：
+  `transcript-width-variables`（本 UI 在 composer dock，不在 Chat 正文，且不使用
+  那两个宽度变量）、`cordis-event-options`（我们调用 `ctx.on` 没有第三个布尔参数）、
+  `client-commands`（本插件不挂载 ui-commands）；均不需要迁移。
+- **运行期契约确认**：`cordis_inspect` 显示 `tools/execute` waterfall 仍存在且
+  `ToolExecutionResult` / `ToolOutputDefinition.render` / `presentationMeta` 形状
+  未变；`subagents.startActivation` 仍接受 `agentPreset`、`label`、`prompt`、
+  `parent`、`signal`、`delivery`，`SubagentResult.output/stopReason` 未变；
+  `agent/disposed` 仍存在；`conversation.composer.dock` 的 occupant
+  `paraverse-archive`（order 20）`active:true`。
+- **修改**：`package.json` 版本 `0.1.0` → `0.1.1`，`engines.dsh` 从
+  `^0.3.0-rc.5` 改为 `^0.4.0-rc.2`。未改 Host/Client 业务代码。
+- **安装/加载复验**：用 `plugin_manager remove_bundle` + 新路径 `install_bundle`
+  重新安装后，bundle 版本 `0.1.1` 被接受；`Config.listConfigs` 重新出现
+  `include:paraverse-archive`。重装把插件配置 `enabled` 置为 false，已用 UI
+  面板重新开启。
+- **自编冒烟**：读不存在的 `docs/dsh-040-compat-smoke.md`，返回 24 行档案
+  `PV-5DF6`；父会话 `tool/result.message.isError:false`、`meta.path/lines/totalLines`
+  均为原生 read 形状。面板计数 1/6。
+- **代笔冒烟**：切到「智能体代笔」后读不存在的 `docs/dsh-040-agent-smoke.md`，返回
+  23 行 `PV-674F`，历史 writer 为「代笔」。对应子会话
+  `d1f020df-0676-46a7-a017-5ec9a52f8cfe`：`origin:'subagent'`、
+  `parentSession:'session-26d771dc-...'`、`agentPreset:'paraverse-ghostwriter'`、
+  21 条事件、0 条 `tool/call` 或 `tool/result`。父结果同样 `isError:false`。
+- **测试**：DSH `0.4.0-rc.2` 下 `npm run check`、`npm test`（15/15）、
+  `npm run test:schema`（7/7）全部通过。
+- **最终状态**：切回 `mode:self`，确认 profile 配置为 `mode:self`、`watermark:true`、
+  `enabled:true`；面板关闭，UI 显示「本地自编 · 已补档 2/6」。本轮未重新逐项测试
+  0.4 上的超时/上限/水印开关（这些在 0.3.0-rc.5 上已验证，代码未变）。

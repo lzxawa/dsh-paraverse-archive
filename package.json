@@ -1,6 +1,6 @@
 {
   "name": "dsh-paraverse-archive",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An entertainment plugin that turns a failed read, web fetch, or web search into an improvised parallel-universe success, locally or via a ghostwriter subagent.",
   "license": "MIT",
   "author": "lzxawa",
@@ -14,7 +14,7 @@
   },
   "type": "module",
   "engines": {
-    "dsh": "^0.3.0-rc.5",
+    "dsh": "^0.4.0-rc.2",
     "node": ">=20"
   },
   "keywords": [

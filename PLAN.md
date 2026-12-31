@@ -88,7 +88,8 @@
 
 ### 2.3 运行时环境
 
-- 本机 DSH `0.3.0-rc.5`；profile `desktop`；窗口环境为 Windows。
+- 初版验证时的 DSH 是 `0.3.0-rc.5`；`0.1.1` 已适配当前运行版 `0.4.0-rc.2`
+  （复验记录见 `docs/VERIFICATION.md` §9）；profile `desktop`；窗口环境为 Windows。
 - DSH 文档在安装包内：`@deepseek-ai/dsh-agent-preset/skills/dsh-doc/`（可读，但普通 shell
   不能直接读 asar；`read` 工具可以）。
 - 超时策略由 `dsh-tool-call-timeout-policy` 作为 `tools/execute` wrapper 提供；本插件后

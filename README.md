@@ -15,10 +15,12 @@
 
 当前 `desktop` profile 已安装（row id：`paraverse-archive`）。安装到其他 profile：
 
-- 从 npm 安装：`dsh plugin --profile <profile> add dsh-paraverse-archive@0.1.0`
+- 从 npm 安装：`dsh plugin --profile <profile> add dsh-paraverse-archive@0.1.1`
   （刚发布时若被 pnpm 的 release-age wait 挡住，显式写版本号，或等约 24 小时）；
 - 在 **插件** 页面用「添加插件」选择本目录；或
 - 让 DSH 的 `plugin_manager` 执行 `install_bundle`，`target` 填本目录的绝对路径。
+
+兼容性：`0.1.1` 要求 DSH `^0.4.0-rc.2`；`0.1.0` 只接受 `^0.3.0-rc.5`。
 
 安装后新开一个会话。打包、制品与发布步骤见 [`docs/RELEASING.md`](docs/RELEASING.md)；
 版本记录见 [`CHANGELOG.md`](CHANGELOG.md)。

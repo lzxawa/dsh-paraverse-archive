@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.1.1] — 2026-12-31
+
+DSH 0.4 compatibility update.
+
+### Changed
+
+- `engines.dsh` is now `^0.4.0-rc.2` (was `^0.3.0-rc.5`), matching the running
+  DSH release. The previous range made DSH 0.4.0-rc.2 reject the bundle with
+  `incompatible-version`.
+- Re-verified on DSH 0.4.0-rc.2 against the installed upgrade-guide index; no
+  API migrations were required for the plugin's Host or Client surfaces.
+
 ## [0.1.0] — 2026-12-25
 
 Initial public release.
