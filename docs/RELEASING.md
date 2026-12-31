@@ -8,9 +8,11 @@ Published release: **`dsh-paraverse-archive@0.1.0`** (2026-12-25).
   repository metadata points back to the GitHub repo.
 - DSH plugin market: catalog PR
   <https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/26603> (open).
-  `PR check` passed; the `Submission gate` currently only reports that the
-  freshly created repository is under the 1-day age bar and states that it
-  re-runs automatically in about 24h. No resubmission/push is needed.
+  As of 2026-12-31, both `PR check` and `Submission gate` pass and the PR is
+  `mergeable_state=clean`. The old age verdict had not been auto-refreshed, so
+  an empty commit (`20da410`) was added to the PR branch to re-trigger the
+  checks after the repo's 1-day age window cleared. Awaiting maintainer merge
+  / site rebuild; the entry is not upstream yet.
 
 The checklist below is kept for the next version.
 

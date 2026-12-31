@@ -256,3 +256,9 @@ README 行号/JSON/代码/Python/日志分支、`offset`/`limit`、水印开关�
   gate 说明该检查会自动重跑、约 24 小时清除，无需重提、push 或重开 PR。PR
   当前 open，等待年龄门槛自动清除后由维护者合并；合并/构建完成后才会出现在
   dsh-market 列表中。
+- **2026-12-31 复验**：仓库已 6 天，但原 gate 检查仍停留在 12-25 的「0.0 days old」
+  状态，未自动刷新。给 PR 分支补了一个不改文件的空提交 `20da410` 触发重检；
+  `PR check` 与 `Submission gate` 现在都为 success（gate: “All 1 submitted entry
+  passes: `dsh.bundle` declared, repo old enough, enough commits.”），PR 状态
+  open、`mergeable_state=clean`。上游 `main` 中尚无该条目（404），因此
+  dsh-market 列表此刻仍未出现；等待维护者/合并队列合并及站点重建。
